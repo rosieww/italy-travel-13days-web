@@ -157,3 +157,46 @@ main .rounded-3xl { border-radius:10px; }
 .journal-hero-actions>button,.journal-hero-actions>a { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:12px 19px; border-radius:4px; background:#4a2c1d; color:#fff; border:1px solid #4a2c1d; font-size:14px; cursor:pointer; text-decoration:none; }
 .journal-hero-actions>a { background:transparent; border:0; padding:8px 0; color:#785c48; }
 @media(max-width:600px) { .journal-hero-actions>button,.journal-hero-actions>a { width:auto; min-height:44px; font-size:13px; } .journal-hero-actions>a { padding:4px 0; } }
+.real-map-card { min-width:0; align-self:center; background:#fffdf8; border:1px solid #dfd4c7; border-radius:6px; overflow:hidden; box-shadow:0 10px 30px #4a2c1d0a; }
+.real-map-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; background:#fffaf3; border-bottom:1px solid #dfd4c7; }
+.real-map-views { display:flex; gap:4px; flex-wrap:wrap; }
+.real-map-views button { padding:8px 11px; border-radius:4px; color:#785c48; font-size:13px; cursor:pointer; }
+.real-map-views button[aria-pressed=true] { background:#4a2c1d; color:#fff; }
+.map-expand-button { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #dfd4c7; border-radius:4px; color:#4a2c1d; flex-shrink:0; cursor:pointer; }
+.real-map-canvas { height:530px; width:100%; background:#e7e9e4; z-index:0; font-family:var(--font-sans); }
+.real-map-canvas .leaflet-control-attribution { font-size:10px; background:#fffdf8e8; }
+.real-map-canvas .leaflet-control-zoom a { color:#4a2c1d; background:#fffdf8; }
+.real-map-canvas .leaflet-control-zoom { border:1px solid #d1bda6; box-shadow:0 2px 10px #4a2c1d16; }
+.itinerary-map-pin { background:transparent; border:0; }
+.map-pin-dot { display:block; width:17px; height:17px; border:3px solid #fffdf8; border-radius:50%; background:#4a2c1d; box-shadow:0 1px 7px #4a2c1d65; }
+.map-pin-dot.is-mountain { background:#b77739; }
+.itinerary-map-label { border:1px solid #d9cbb7; background:#fffdf8f5; color:#4a2c1d; box-shadow:0 2px 7px #4a2c1d12; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600; font-family:var(--font-sans); }
+.real-map-legend { display:flex; align-items:center; flex-wrap:wrap; gap:12px 18px; padding:12px 14px; border-top:1px solid #dfd4c7; font-size:12px; color:#785c48; }
+.real-map-legend>span { display:flex; align-items:center; gap:7px; }
+.real-map-legend i { display:inline-block; width:22px; border-top:3px solid #b77739; }
+.real-map-legend .legend-train { border-top:3px dashed #4a2c1d; }
+.real-map-legend .legend-boat { border-top:3px dotted #447c87; }
+.real-map-legend button { display:flex; align-items:center; gap:5px; margin-left:auto; cursor:pointer; }
+.real-map-card figcaption { margin:0; padding:0 14px 14px; font-size:12px; color:#78716c; line-height:1.7; }
+.real-map-place { display:flex; align-items:flex-start; gap:9px; padding:14px; margin:0 12px 12px; border:1px solid #dfd4c7; background:#faf5eb; color:#4a2c1d; }
+.real-map-place>svg { flex-shrink:0; margin-top:2px; }
+.real-map-place strong { font-size:14px; }
+.real-map-place small { display:block; font-size:12px; font-weight:400; margin-top:4px; }
+.real-map-place p { margin-top:8px; font-size:14px; line-height:1.7; }
+.real-map-place button { margin-left:auto; padding:0 5px; font-size:22px; cursor:pointer; }
+.real-map-loading { display:grid; min-height:600px; place-items:center; background:#eee9e0; color:#785c48; }
+.map-load-notice { margin:0 12px 12px; padding:10px; background:#f5eee3; font-size:12px; color:#785c48; }
+.map-load-notice a { text-decoration:underline; margin-left:10px; }
+.real-map-card.map-expanded { position:fixed; inset:20px; z-index:100; display:flex; flex-direction:column; }
+.map-expanded .real-map-canvas { flex:1; min-height:0; height:auto; }
+@media(max-width:600px) {
+ .real-map-canvas { height:420px; }
+ .real-map-toolbar { padding:9px; }
+ .real-map-views button { padding:8px; font-size:12px; }
+ .real-map-legend { gap:10px 12px; }
+ .real-map-legend button { margin-left:0; }
+ .real-map-card.map-expanded { inset:8px; }
+ .real-map-loading { min-height:500px; }
+}
+.real-map-card.map-expanded { align-self:stretch; height:calc(100dvh - 40px); width:calc(100vw - 40px); }
+@media(max-width:600px) { .real-map-card.map-expanded { height:calc(100dvh - 16px); width:calc(100vw - 16px); } }
