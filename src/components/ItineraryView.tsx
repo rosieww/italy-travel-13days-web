@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { ITALY_12_DAYS } from '../data/italyData';
+import { OverviewImage } from './OverviewImage';
 import { Master14DayTable } from './Master14DayTable';
 import { TicketValidationNotice } from './TicketValidationNotice';
 import { assetUrl } from '../assetUrl';
@@ -46,12 +47,14 @@ export const ItineraryView: React.FC = () => {
 
   return (
     <div id="itinerary-sections" className="space-y-8 animate-fadeIn">
+      <OverviewImage />
       {/* Sub-View Switcher & Top Control Bar */}
-      <div className="bg-white p-4 sm:p-6 rounded-3xl shadow-xs border border-stone-200/90 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="itinerary-switcher" role="group" aria-label="選擇行程檢視">
         {/* View Switch Segmented Control */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-stone-100/90 rounded-2xl self-start md:self-auto">
+        <div className="itinerary-segments">
           <button
             id="subview-master-btn"
+            aria-pressed={subView === 'master'}
             onClick={() => setSubView('master')}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
               subView === 'master'
@@ -65,6 +68,7 @@ export const ItineraryView: React.FC = () => {
 
           <button
             id="subview-5day-btn"
+            aria-pressed={subView === '5day'}
             onClick={() => setSubView('5day')}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
               subView === '5day'
@@ -78,6 +82,7 @@ export const ItineraryView: React.FC = () => {
 
           <button
             id="subview-italy-btn"
+            aria-pressed={subView === 'italy'}
             onClick={() => setSubView('italy')}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
               subView === 'italy'

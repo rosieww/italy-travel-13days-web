@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mountain, Calendar, Compass, ExternalLink, Utensils, Instagram, Hotel, Wallet, ArrowUpRight, ArrowDown } from 'lucide-react';
+import { Mountain, Calendar, Compass, ExternalLink, Utensils, Instagram, Hotel, Wallet } from 'lucide-react';
 import { assetUrl } from '../assetUrl';
 
 export type MainTabType = 'itinerary' | 'spots' | 'links' | 'food' | 'hotel' | 'expense';
@@ -17,10 +17,14 @@ export const Header: React.FC<HeaderProps> = ({activeTab, setActiveTab}) => {
     setActiveTab('itinerary');
     document.getElementById('travel-content')?.scrollIntoView({behavior: 'smooth'});
   };
+  const navigate = (tab: MainTabType) => {
+    setActiveTab(tab);
+    document.getElementById('travel-content')?.scrollIntoView({behavior: 'smooth'});
+  };
   return <>
     <header className="journal-masthead">
       <a href="#" className="journal-brand" aria-label="義大利旅記首頁"><Mountain size={27}/><span>走一趟，義大利<small>ROSIE’S TRAVEL JOURNAL</small></span></a>
-      <span className="masthead-note">13 日旅程・多洛米蒂與北義城市</span>
+      <div className="masthead-note"><a href="https://www.instagram.com/ro_c_diary/" target="_blank" rel="noopener noreferrer"><Instagram size={16}/> @ro_c_diary</a><span>13 日旅程・多洛米蒂與北義城市</span></div>
     </header>
     <section className="journal-hero" aria-label="義大利旅記封面">
       <img src={assetUrl('/image/DSCF6854.webp')} alt="夕陽下的威尼斯大運河與聖母安康聖殿" fetchPriority="high"/>
@@ -28,17 +32,17 @@ export const Header: React.FC<HeaderProps> = ({activeTab, setActiveTab}) => {
       <div className="journal-hero-copy">
         <p className="hero-greeting">Ciao, Italia.</p>
         <p className="journal-eyebrow">ITALY · DOLOMITES & NORTHERN ITALY</p>
-        <h1>從山間出發，<br/>走進義大利的日常。</h1>
-        <p className="hero-description">13 天，從多洛米蒂的山徑到威尼斯的水巷。<br/>把沿途的風景、美食與行前功課，收進一份旅記。</p>
+        <h1>義大利 <span>13 日</span>旅遊攻略</h1>
+        <p className="hero-description">從山間出發，走進義大利的日常。<br/>從多洛米蒂的山徑到威尼斯的水巷，收錄沿途風景、美食與行前功課。</p>
         <div className="journal-hero-actions">
-          <button onClick={startJourney}>跟我走一趟義大利 <ArrowDown size={17}/></button>
-          <a href="https://www.instagram.com/ro_c_diary/" target="_blank" rel="noopener noreferrer"><span><strong>Instagram · @ro_c_diary</strong><small>影片與沿途的旅行片段</small></span><ArrowUpRight size={18}/></a>
+          <button onClick={startJourney}><Calendar size={18}/> 跟我走一趟義大利</button>
+          <a href="https://www.instagram.com/ro_c_diary/" target="_blank" rel="noopener noreferrer"><span><strong>Instagram · @ro_c_diary</strong><small>影片與沿途的旅行片段</small></span><Instagram size={18}/></a>
         </div>
       </div>
-      <div className="journal-hero-bottom"><span>VENEZIA · GRAND CANAL</span><span>義大利 13 日旅遊攻略 ↓</span></div>
+      <div className="journal-hero-bottom"><span>VENEZIA · GRAND CANAL</span><span>多洛米蒂自駕 · 北義城市漫遊</span></div>
     </section>
     <nav className="journal-navigation" aria-label="主要導覽"><div>
-      {tabs.map(({id, label, detail, icon: Icon}, i) => <button key={id} id={`nav-tab-${id}`} aria-current={activeTab === id ? 'page' : undefined} onClick={() => setActiveTab(id)}><span className="nav-kicker">0{i+1} <Icon size={13}/></span><span>{label}</span><small>{detail}</small></button>)}
+      {tabs.map(({id, label, detail, icon: Icon}) => <button key={id} id={`nav-tab-${id}`} title={detail} aria-current={activeTab === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18}/><span>{label}</span></button>)}
     </div></nav>
   </>;
 };

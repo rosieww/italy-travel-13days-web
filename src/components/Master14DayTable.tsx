@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { MASTER_14_DAYS } from '../data/italyData';
 import { Master14DayCell } from '../types';
 import { Search, MapPin, Hotel } from 'lucide-react';
-import { OverviewImage } from './OverviewImage';
 
 /** 總表只顯示到年月；資料中不記錄到日的日期。 */
 const yearMonth = (dateStr: string) => dateStr.split('/').slice(0, 2).join('/');
@@ -57,16 +56,19 @@ export const Master14DayTable: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      {/* Overview Image */}
-      <OverviewImage />
 
       {/* Search */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-stone-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center gap-3">
+      <section className="master-table-toolbar" aria-label="搜尋行程總表">
+        <div>
+          <h3 className="text-xl font-bold text-amber-950">13 日行程總表</h3>
+          <p className="mt-2 text-sm text-stone-600">左右滑動查看每日安排，城市、上午到晚間的行程與住宿一次對照。</p>
+        </div>
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             id="search-14day-input"
             type="text"
+            aria-label="搜尋行程中的城市、飯店或景點"
             placeholder="搜尋城市、飯店、景點 (如: 烏菲茲)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -78,7 +80,7 @@ export const Master14DayTable: React.FC = () => {
             找到 {filteredMasterDays.length} / {MASTER_14_DAYS.length} 天
           </span>
         )}
-      </div>
+      </section>
 
       {filteredMasterDays.length === 0 ? (
         <div className="bg-white rounded-3xl border border-stone-200/90 shadow-xs p-10 text-center text-stone-500 text-xs sm:text-sm">
@@ -87,7 +89,7 @@ export const Master14DayTable: React.FC = () => {
       ) : (
         <div className="bg-white rounded-3xl border border-stone-200/90 overflow-hidden shadow-xs">
           {/* Day 為欄，因此橫向捲動；首欄的項目名稱固定不動 */}
-          <div className="overflow-x-auto">
+          <div className="master-table-scroll overflow-x-auto" role="region" aria-label="可左右捲動的 13 日行程總表" tabIndex={0}>
             <table className="text-left border-collapse">
               <caption className="sr-only">
                 義大利 13 日行程總表，每一欄為一天，每一列為城市、各時段行程與住宿飯店

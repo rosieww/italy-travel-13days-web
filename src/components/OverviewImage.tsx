@@ -1,42 +1,25 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Mountain, TrainFront, Map, TicketCheck } from 'lucide-react';
 import { assetUrl } from '../assetUrl';
 
-export const OverviewImage: React.FC = () => {
-  const imageSrc = assetUrl('/image/italy-itinerary-overview.png?v=2');
-
-  return (
-    <div className="bg-[#FAF7F2] border border-amber-900/15 rounded-3xl p-5 sm:p-7 shadow-xs space-y-4 relative overflow-hidden">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-900/10 pb-4">
-        <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-800/20 mb-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-800" />
-            <span>THE ROUTE / 旅程路線</span>
-          </div>
-          <h3 className="text-lg sm:text-xl font-black text-amber-950 flex items-center gap-2">
-            <span>義大利行程概括地圖</span>
-          </h3>
-        </div>
+export const OverviewImage: React.FC = () => (
+  <section className="route-overview" aria-labelledby="route-overview-title">
+    <div className="route-copy">
+      <p className="journal-eyebrow"><Map size={16}/> THE ROUTE / 旅程路線</p>
+      <h2 id="route-overview-title">義大利行程概括地圖</h2>
+      <p className="route-description">先從地圖認識這趟旅程，再依每天的安排慢慢往下讀。</p>
+      <div className="route-phases">
+        <div><Mountain size={21}/><span><strong>5 天山區自駕</strong><small>Day 1–5 · 多洛米蒂</small></span></div>
+        <div><TrainFront size={21}/><span><strong>8 天北義城市</strong><small>Day 6–13 · 城市與湖畔</small></span></div>
       </div>
-
-      <p className="text-stone-500 text-sm sm:text-base">
-        先從地圖認識這趟旅程：山區自駕、城市間的火車，以及沿途想停下來的地方。每日安排與住宿整理在下方總表。
-      </p>
-
-      {/* Route summary */}
-      <p className="text-amber-900 text-sm sm:text-base font-bold tracking-tight leading-relaxed">
-        米蘭 ➔ 多洛米蒂 ➔ 威尼斯 ➔ 佛羅倫斯 ➔ 比薩 ➔ 科莫湖
-      </p>
-
-      {/* Image Box — the frame hugs the image, so no letterboxing shows through */}
-      <div className="flex justify-center">
-        <img
-          src={imageSrc}
-          alt="義大利行程概括"
-          className="block w-auto h-auto max-w-full max-h-[580px] rounded-2xl border border-amber-900/10 shadow-xs"
-        />
-      </div>
+      <p className="route-cities">米蘭 · 多洛米蒂 · 威尼斯<br/>佛羅倫斯 · 比薩 · 科莫湖</p>
+      <div className="route-ticket-tip"><TicketCheck size={19}/><p><strong>買好票，記得確認驗票</strong><span>需啟用的紙本車票，上車前請先在機台打卡。完整提醒收錄於「行前預約」及城市逐日行程。</span></p></div>
     </div>
-  );
-};
+    <figure className="route-map">
+      <a href={assetUrl('/image/italy-itinerary-overview.png?v=2')} target="_blank" rel="noopener noreferrer" aria-label="另開分頁查看完整義大利行程地圖">
+        <img src={assetUrl('/image/italy-itinerary-overview.png?v=2')} alt="義大利行程概括地圖，標示米蘭、多洛米蒂、威尼斯、佛羅倫斯、比薩及交通動線" width="1408" height="1117"/>
+      </a>
+      <figcaption>點選地圖可另開分頁，放大查看路線與交通時間。</figcaption>
+    </figure>
+  </section>
+);

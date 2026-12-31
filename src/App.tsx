@@ -24,6 +24,18 @@ export default function App() {
         {/* Main Content Viewport */}
         <main id="travel-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           {activeTab === 'itinerary' && <TravelJournal />}
+          {activeTab === 'itinerary' && <ItineraryView />}
+
+          {activeTab === 'spots' && <SpotLightView />}
+
+          {activeTab === 'links' && <PracticalLinksView />}
+
+          {activeTab === 'food' && <RestaurantGuideView />}
+
+          {activeTab === 'hotel' && <HotelView />}
+
+          {activeTab === 'expense' && <ExpenseView />}
+
           {/* Usage Notice — shown above every tab */}
           <div className="sharing-notice mb-8 rounded-xl p-4 sm:p-5">
             <div className="font-black text-amber-900 text-sm sm:text-base mb-1.5">
@@ -38,17 +50,6 @@ export default function App() {
             </p>
           </div>
 
-          {activeTab === 'itinerary' && <ItineraryView />}
-
-          {activeTab === 'spots' && <SpotLightView />}
-
-          {activeTab === 'links' && <PracticalLinksView />}
-
-          {activeTab === 'food' && <RestaurantGuideView />}
-
-          {activeTab === 'hotel' && <HotelView />}
-
-          {activeTab === 'expense' && <ExpenseView />}
         </main>
       </div>
 
