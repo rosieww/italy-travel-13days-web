@@ -29,17 +29,18 @@ export const Header: React.FC<HeaderProps> = ({activeTab, setActiveTab}) => {
     <section className="journal-hero" aria-label="義大利旅記封面">
       <img src={assetUrl('/image/DSCF6854.webp')} alt="夕陽下的威尼斯大運河與聖母安康聖殿" fetchPriority="high"/>
       <div className="journal-hero-shade"/>
+      <figure className="hero-inset"><img src={assetUrl('/image/DSCF4912.webp')} alt="多洛米蒂的高原與山景"/><figcaption>DOLOMITES · 山間時光</figcaption></figure>
       <div className="journal-hero-copy">
         <p className="hero-greeting">Ciao, Italia.</p>
         <p className="journal-eyebrow">ITALY · DOLOMITES & NORTHERN ITALY</p>
-        <h1>義大利 <span>13 日</span>旅遊攻略</h1>
+        <h1>義大利<span className="hero-title-line">13 日旅行筆記</span></h1>
         <p className="hero-description">從山間出發，走進義大利的日常。<br/>從多洛米蒂的山徑到威尼斯的水巷，收錄沿途風景、美食與行前功課。</p>
         <div className="journal-hero-actions">
           <button onClick={startJourney}><Calendar size={18}/> 跟我走一趟義大利</button>
           <a href="https://www.instagram.com/ro_c_diary/" target="_blank" rel="noopener noreferrer"><span><strong>Instagram · @ro_c_diary</strong><small>影片與沿途的旅行片段</small></span><Instagram size={18}/></a>
         </div>
       </div>
-      <div className="journal-hero-bottom"><span>VENEZIA · GRAND CANAL</span><span>多洛米蒂自駕 · 北義城市漫遊</span></div>
+      <div className="journal-hero-bottom"><span>VENEZIA / 水巷裡的黃昏</span><span>多洛米蒂自駕 · 北義城市漫遊</span></div>
     </section>
     <nav className="journal-navigation" aria-label="主要導覽"><div>
       {tabs.map(({id, label, detail, icon: Icon}) => <button key={id} id={`nav-tab-${id}`} title={detail} aria-current={activeTab === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18}/><span>{label}</span></button>)}
